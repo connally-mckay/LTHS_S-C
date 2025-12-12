@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LTHS Rugby - Holiday Training</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a1a1a;
+            --secondary: #2b2b2b;
+            --accent: #dc143c;
+            --dark: #0a0a0a;
+            --light: #f5e6e6;
+            --gold: #ff0000;
+            --red-bright: #ff1744;
+            --red-dark: #b71c1c;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 50%, var(--secondary) 100%);
+            color: #fff;
+            min-height: 100vh;
+            padding: 15px;
+            padding-bottom: 90px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            padding: 25px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 0, 0, 0.5);
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 1.8em;
+            margin-bottom: 5px;
+            color: #ff0000;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .header .subtitle {
+            font-size: 1.1em;
+            opacity: 0.9;
+            font-weight: 600;
+        }
+
+        .header .dates {
+            font-size: 0.85em;
+            opacity: 0.7;
+            margin-top: 8px;
+        }
+
+        .countdown-section {
+            background: linear-gradient(135deg, rgba(220, 20, 60, 0.3), rgba(183, 28, 28, 0.3));
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border: 2px solid rgba(255, 0, 0, 0.4);
+            text-align: center;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 15px;
+        }
+
+        .countdown-item {
+            text-align: center;
+        }
+
+        .countdown-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #ff0000;
+            display: block;
+        }
+
+        .countdown-label {
+            font-size: 0.8em;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .program-selector {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .program-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px solid rgba(255, 0, 0, 0.4);
+            color: white;
+            padding: 20px 15px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 0.95em;
+            text-align: center;
+        }
+
+        .program-btn.active {
+            background: linear-gradient(135deg, var(--accent), var(--red-dark));
+            border-color: #ff0000;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+            transform: scale(1.02);
+        }
+
+        .program-btn .icon {
+            font-size: 2em;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .main-tabs {
+            display: flex;
+            gap: 8px;
+            margin: 20px 0;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .main-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .main-tab {
+            padding: 12px 20px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            font-weight: 500;
+            font-size: 0.9em;
+        }
+
+        .main-tab.active {
+            background: linear-gradient(135deg, var(--accent), var(--red-dark));
+            border-color: #ff0000;
+            box-shadow: 0 4px 15px rgba(220, 20, 60, 0.4);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .workout-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .workout-card h3 {
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            color: #ff0000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .day-badge {
+            background: linear-gradient(135deg, var(--accent), var(--red-dark));
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            display: inline-block;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .exercise-block {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .exercise-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+        }
+
+        .exercise-name {
+            font-weight: 600;
+            font-size: 1.05em;
+            flex: 1;
+        }
+
+        .exercise-sets {
+            background: rgba(255, 0, 0, 0.2);
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            font-weight: 600;
+            border: 1px solid #ff0000;
+        }
+
+        .exercise-details {
+            font-size: 0.9em;
+            opacity: 0.85;
+            line-height: 1.5;
+            margin-top: 5px;
+        }
+
+        .exercise-tempo {
+            font-size: 0.8em;
+            color: var(--accent);
+            margin-top: 5px;
+        }
+
+        .section-title {
+            font-size: 1.2em;
+            margin: 25px 0 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(255, 0, 0, 0.5);
+            color: #ff0000;
+        }
+
+        .mobility-card {
+            background: linear-gradient(135deg, rgba(220, 20, 60, 0.15), rgba(183, 28, 28, 0.1));
+            border: 2px solid rgba(220, 20, 60, 0.4);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .mobility-card h4 {
+            color: #ff0000;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .mobility-step {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            border-left: 3px solid var(--accent);
+        }
+
+        .mobility-step strong {
+            color: #ff0000;
+        }
+
+        .video-placeholder {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 12px;
+            padding: 40px 20px;
+            text-align: center;
+            margin: 15px 0;
+            border: 2px dashed rgba(255, 0, 0, 0.4);
+        }
+
+        .video-placeholder .icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+            opacity: 0.6;
+        }
+
+        .tips-box {
+            background: rgba(255, 0, 0, 0.1);
+            border: 2px solid rgba(255, 0, 0, 0.4);
+            border-radius: 12px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .tips-box h4 {
+            color: #ff0000;
+            margin-bottom: 10px;
+        }
+
+        .tips-box ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .tips-box li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .tips-box li:before {
+            content: "⚡";
+            position: absolute;
+            left: 0;
+        }
+
+        .log-button {
+            background: linear-gradient(135deg, var(--accent), var(--red-dark));
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95em;
+            margin-top: 12px;
+            width: 100%;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(220, 20, 60, 0.4);
+            border: 1px solid #ff0000;
+        }
+
+        .log-button:active {
+            transform: scale(0.98);
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 10, 0.98);
+            backdrop-filter: blur(20px);
+            padding: 10px;
+            display: flex;
+            justify-content: space-around;
+            box-shadow: 0 -5px 30px rgba(0, 0, 0, 0.5);
+            border-top: 2px solid rgba(255, 0, 0, 0.4);
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 0.7em;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            opacity: 0.5;
+            transition: all 0.3s ease;
+            padding: 5px 10px;
+        }
+
+        .nav-btn.active {
+            opacity: 1;
+        }
+
+        .nav-btn.active .nav-icon {
+            color: #ff0000;
+            transform: scale(1.1);
+        }
+
+        .nav-icon {
+            font-size: 1.8em;
+            transition: all 0.3s ease;
+        }
+
+        .progress-tracker {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .progress-stat {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .progress-stat:last-child {
+            border-bottom: none;
+        }
+
+        .progress-value {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #ff0000;
+        }
+
+        .week-indicator {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: 20px 0;
+        }
+
+        .week-dot {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9em;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .week-dot.active {
+            background: linear-gradient(135deg, var(--accent), var(--red-dark));
+            border-color: #ff0000;
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+        }
+
+        .week-dot.completed {
+            background: rgba(220, 20, 60, 0.4);
+            border-color: var(--accent);
+        }
+
+        @media (max-width: 400px) {
+            .header h1 {
+                font-size: 1.5em;
+            }
+            
+            .countdown-value {
+                font-size: 2em;
+            }
+
+            .program-selector {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏉 LAKE TRAVIS RUGBY</h1>
+            <div class="subtitle">Holiday Training Program</div>
+            <div class="dates">Dec 12, 2025 → Jan 31, 2026</div>
+        </div>
+
+        <div class="countdown-section">
+            <h3 style="margin-bottom: 5px;">First Match Countdown</h3>
+            <p style="opacity: 0.7; font-size: 0.9em;">Friday, January 31, 2026</p>
+            <div class="countdown">
+                <div class="countdown-item">
+                    <span class="countdown-value" id="daysLeft">50</span>
+                    <span class="countdown-label">Days</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-value" id="weeksLeft">7</span>
+                    <span class="countdown-label">Weeks</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-value" id="sessionsLeft">21</span>
+                    <span class="countdown-label">Sessions</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-title">Choose Your Track</div>
+        <div class="program-selector">
+            <button class="program-btn active" data-program="mass" id="massBtn">
+                <span class="icon">💪</span>
+                MASS BUILDER
+                <div style="font-size: 0.75em; opacity: 0.7; margin-top: 5px;">3-4 days/week</div>
+            </button>
+            <button class="program-btn" data-program="strength" id="strengthBtn">
+                <span class="icon">⚡</span>
+                STRENGTH + POWER
+                <div style="font-size: 0.75em; opacity: 0.7; margin-top: 5px;">Barry Ross Method</div>
+            </button>
+        </div>
+
+        <div class="main-tabs">
+            <div class="main-tab active" data-tab="workouts">💪 Workouts</div>
+            <div class="main-tab" data-tab="mobility">🧘 Mobility</div>
+            <div class="main-tab" data-tab="progress">📊 Progress</div>
+            <div class="main-tab" data-tab="guide">📖 Guide</div>
+        </div>
+
+        <!-- WORKOUTS TAB -->
+        <div class="tab-content active" id="workoutsContent">
+            <!-- MASS PROGRAM (Default) -->
+            <div id="massProgram">
+                <div class="workout-card">
+                    <div class="day-badge">Monday - Upper Body</div>
+                    <h3>🏋️ Push + Pull Mass</h3>
+                    
+                    <div class="exercise-block">
+                        <div class="exercise-header">
+                            <span class="exercise-name">A1. Bench Press</span>
+                            <span class="exercise-sets">4 x 6-8</span>
+                        </div>
+                        <div class="exercise-details">Build pressing strength. Focus on bar path and full ROM.</div>
+                        <div class="exercise-tempo">Tempo: 3010 | Rest: 2min</div>
+                    </div>
+
+                    <div class="exercise-block">
+                        <div class="exercise-header">
+                            <span class="exercise-name">A2. Pull-Ups or Rows</span>
+                            <span class="exercise-sets">4 x 6-8</span>
+                        </div>
+                        <div class="exercise-details">Weighted if possible. Build back thickness.</div>
+                        <div class="exercise-tempo">Tempo: 2011 | Rest: 2min</div>
+                    </div>
+
+                    <div class="exercise-block">
+                        <div class="exercise-header">
+                            <span class="exercise-name">B1. DB Incline Press</span>
+                            <span class="exercise-sets">3 x 8-10</span>
+                        </div>
+                        <div class="exercise-details">Upper chest development. 30-45 degree angle.</div>
+                        <div class="exercise-tempo">Tempo: 2010 | Rest: 90s</div>
+                    </div>
+
+                    <div class="exercise-block">
+                        <div class="exercise-header">
+                            <span class="exercise-name">B2. Cable or DB Rows</span>
+                            <span class="exercise-sets">3 x 8-10</span>
+                        </div>
+                        <div class="exercise-details">Squeeze shoulder blades at peak contraction.</div>
+                        <div class="exercise-tempo">Tempo: 2011 | Rest: 90s</div>
+                    </div>
+
+                    <div class="exercise-block">
+                        <div class="exercise-header">
+                            <span class="exercise-name">C. Arm Superset</span>
+                            <span class="exercise-sets">3 rounds</span>
+                        </div>
+                        <div class="exercise-details">
+                            DB Curls: 10-12 reps<br>
+                            Overhead Tricep Ext: 10-12 reps<br>
+                            Rest: 60s between rounds
+                        </div>
+                    </div>
+
+                    <button class="log-button" onclick="logWorkout('Monday Upper')">✓ Complete Workout</button>
+                </div>
+
+                <div class="workout-card">
+                    <div class="day-badge">Wednesday - Lower Body</div>
+                    <h3>🦵 Legs + Power</h3>
+                    
+                    <div class="exercise-block">
+                        <div class="exercise-header">
+                            <span class="exercise-name">A. Box Jumps or Broad Jumps</span>
+                            <span class="exercise-sets">5 x 3</span>
+                        </div>
+                        <div class="exercise-details">MAX effort. Full recovery between sets. Explosive power.</div>
+                        <div class="exercise-tempo">Rest: 2-3min</div>
+                    </div>
+
+                    <div class="exercise-block">
+                        <div class="exercise-header">
+                            <span class="exercise-name">B. Back Squat or Front Squat</span>
+                            <span class="exercise-sets">4 x 5-6</span>
+                        </div>
+                        <div class="exercise-details">Heavy. Depth is non-negotiable. Drive explosively.</div>
+                        <div class="exercise-tempo">Tempo: 2010 | Rest: 3min</div>
+                    </div>
+
+                    <div class="exercise-block">
+                        <div class="exercise-header">
+                            <span class="exercise-name">C. Romanian Deadlifts</span>
+                            <span class="exercise-sets">3 x 8</span>
+                        </div>
+                        <div class="exercise-details">Hamstring focus. Feel the stretch, control the load.</div>
+                        <div class="exercise-tempo">Tempo: 3010 | Rest: 2min</div>
+                    </div>
+
+                    <div class="exercise-block">
+                        <div class="exercise-header">
+                            <span class="exercise-name">D. Walking Lunges</span>
+                            <span class="exercise-sets">3 x 20 total</span>
+                        </div>
+                        <div class="exercise-details">Bodyweight or light DBs. Focus on knee stability.</div>
+                        <div class="exercise-tempo">Rest: 90s</div>
+                    </div>
+
+                    <div class="exercise-block">
+                        <div class="exercise-header">
+                            <span class="exercise-name">E. Core Circuit</span>
+                            <span class="exercise-sets">3 rounds</span>
+                        </div>
+                        <div class="exercise-details">
+                            Planks: 45s<br>
+                            Russian Twists: 20 total<br>
+                            Leg Raises: 10-15
+                        </div>
+                    </div>
+
+                    <button class="log-button" onclick="logWorkout('Wednesday Lower')">✓ Complete Workout</button>
+                </div>
+
+                <div class="workout-card">
+                    <div class="day-badge">Friday - Full Body</div>
+                    <h3>🔥 Total Body Strength</h3>
+                    
+                    <div class="exercise-block">
+                        <div class="exercise-header">
+                            <span class="exercise-name">A. Deadlift</span>
+                            <span class="exercise-sets">4 x 5</span>
+                        </div>
+                        <div class="exercise-details">King of exercises. Perfect form, heavy weight.</div>
+                        <div class="exercise-tempo">Tempo: 1010 | Rest: 3min</div>
+                    </div>
+
+                    <div class="exercise-block">
+                        <div class="exercise-header">
+                            <span class="exercise-name">B. Overhead Press</span>
+                            <span class="exercise-sets">4 x 6-8</span>
+                        </div>
+                        <div class="exercise-details">Standing barbell OHP. Strict form, no leg drive.</div>
+                        <div class="exercise-tempo">Tempo: 2010 | Rest: 2min</div>
+                    </div>
+
+                    <div class="exercise-block">
+                        <div class="exercise-header">
+                            <span class="exercise-name">C. Chin-Ups</span>
+                            <span class="exercise-sets">3 x max</span>
+                        </div>
+                        <div class="exercise-details">Underhand grip. Add weight if hitting 10+ reps.</div>
+                        <div class="exercise-tempo">Rest: 2min</div>
+                    </div>
+
+                    <div class="exercise-block">
+                        <div class="exercise-header">
+                            <span class="exercise-name">D. Bulgarian Split Squats</span>
+                            <span class="exercise-sets">3 x 8 each</span>
+                        </div>
+                        <div class="exercise-details">Single leg strength. Control the descent.</div>
+                        <div class="exercise-tempo">Tempo: 2010 | Rest: 90s</div>
+                    </div>
+
+                    <div class="exercise-block">
+                        <div class="exercise-header">
+                            <span class="exercise-name">E. Loaded Carries</span>
+                            <span class="exercise-sets">3 x 40yd</span>
+                        </div>
+                        <div class="exercise-details">
+                            Farmer walks, overhead walks, or suitcase carries.<br>
+                            Heavy. Posture locked in. Functional strength.
+                        </div>
+                    </div>
+
+                    <button class="log-button" onclick="logWorkout('Friday Full Body')">✓ Complete Workout</button>
+                </div>
+
+                <div class="workout-card">
+                    <div class="day-badge">Sunday (Optional)</div>
+                    <h3>🏃 Conditioning + Mobility</h3>
+                    
+                    <div class="exercise-block">
+                        <div class="exercise-header">
+                            <span class="exercise-name">Rugby-Specific Conditioning</span>
+                            <span class="exercise-sets">20-30min</span>
+                        </div>
+                        <div class="exercise-details">
+                            Choose one:<br>
+                            • Sprint intervals: 10 x 40yd (walk back recovery)<br>
+                            • Hill sprints: 8 x 30s<br>
+                            • Sled push/pull: 6 x 40yd<br>
+                            • Agility ladder + cone drills
+                        </div>
+                    </div>
+
+                    <div class="exercise-block">
+                        <div class="exercise-header">
+                            <span class="exercise-name">Mobility Work</span>
+                            <span class="exercise-sets">15-20min</span>
+                        </div>
+                        <div class="exercise-details">
+                            Use the Mobility tab for guided protocols:<br>
+                            • Ankle mobility<br>
+                            • Low back/hip work<br>
+                            • Shoulder maintenance
+                        </div>
+                    </div>
+
+                    <button class="log-button" onclick="logWorkout('Sunday Conditioning')">✓ Complete Workout</button>
+                </div>
+            </div>
+
+            <!-- STRENGTH + POWER PROGRAM (Hidden by default) -->
+            <div id="strengthProgram" style="display: none;">
+                <div class="tips-box">
+                    <h4>⚡ Barry Ross Method - Advanced Athletes Only</h4>
+                    <ul>
+                        <li>Focus: Max strength + explosive power</li>
+                        <li>Low volume, high intensity</li>
+                        <li>Perfect for experienced lifters</li>
+                        <li>Requires solid deadlift technique</li>
+                    </ul>
+                </div>
+
+                <div class="workout-card">
+                    <div class="day-badge">Monday - Deadlift Focus</div>
+                    <h3>💀 Max Strength Day</h3>
+                    
+                    <div class="exercise-block">
+                        <div class="exercise-header">
+                            <span class="exercise-name">A. Deadlift</span>
+                            <span class="exercise-sets">5 x 2</span>
+                        </div>
+                        <div class="exercise-details">
+                            <strong>Barry Ross Protocol:</strong> Work up to 90-95% of max for doubles.<br>
+                            Perfect form. Full recovery. This is THE exercise.
+                        </div>
+                        <div class="exercise-tempo">Rest: 3-5min between sets</div>
+                    </div>
+
+                    <div class="exercise-block">
+                        <div class="exercise-header">
+                            <span class="exercise-name">B. Box Jumps</span>
+                            <span class="exercise-sets">5 x 3</span>
+                        </div>
+                        <div class="exercise-details">MAX height. Neurological stimulus for power.</div>
+                        <div class="exercise-tempo">Rest: 2min</div>
+                    </div>
+
+                    <div class="exercise-block">
+                        <div class="exercise-header">
+                            <span class="exercise-name">C. Core - Weighted Holds</span>
+                            <span class="exercise-sets">3 x 30s</span>
+                        </div>
+                        <div class="exercise-details">
+                            Weighted planks or farmer holds.<br>
+                            Build bulletproof core stability.
+                        </div>
+                    </div>
+
+                    <button class="log-button" onclick="logWorkout('Monday Deadlift')">✓ Complete Workout</button>
+                </div>
+
+                <div class="workout-card">
+                    <div class="day-badge">Wednesday - Power + Speed</div>
+                    <h3>⚡ Explosive Development</h3>
+                    
+                    <div class="exercise-block">
+                        <div class="exercise-header">
+                            <span class="exercise-name">A. Power Cleans or Hang Cleans</span>
+                            <span class="exercise-sets">6 x 3</span>
+                        </div>
+                        <div class="exercise-details">
+                            Explosive triple extension. Speed is the goal, not weight.<br>
+                            70-80% of max. Bar speed matters most.
+                        </div>
+                        <div class="exercise-tempo">Rest: 2-3min</div>
+                    </div>
+
+                    <div class="exercise-block">
+                        <div class="exercise-header">
+                            <span class="exercise-name">B. Broad Jumps</span>
+                            <span class="exercise-sets">5 x 3</span>
+                        </div>
+                        <div class="exercise-details">MAX distance. Measure and try to beat it.</div>
+                        <div class="exercise-tempo">Rest: 90s</div>
+                    </div>
+
+                    <div class="exercise-block">
+                        <div class="exercise-header">
+                            <span class="exercise-name">C. Med Ball Slams</span>
+                            <span class="exercise-sets">4 x 8</span>
+                        </div>
+                        <div class="exercise-details">Full body power. Slam with violence.</div>
+                        <div class="exercise-tempo">Rest: 90s</div>
+                    </div>
+
+                    <div class="exercise-block">
+                        <div class="exercise-header">
+                            <span class="exercise-name">D. Sprint Work</span>
+                            <span class="exercise-sets">8 x 40yd</span>
+                        </div>
+                        <div class="exercise-details">
+                            95% effort. Walk back recovery.<br>
+                            Acceleration and top-end speed.
+                        </div>
+                    </div>
+
+                    <button class="log-button" onclick="logWorkout('Wednesday Power')">✓ Complete Workout</button>
+                </div>
+
+                <div class="workout-card">
+                    <div class="day-badge">Friday - Upper Strength</div>
+                    <h3>🏋️ Press + Pull Power</h3>
+                    
+                    <div class="exercise-block">
+                        <div class="exercise-header">
+                            <span class="exercise-name">A. Bench Press</span>
+                            <span class="exercise-sets">5 x 3</span>
+                        </div>
+                        <div class="exercise-details">Heavy triples. 85-90% range. Explosive concentric.</div>
+                        <div class="exercise-tempo">Tempo: 2001 | Rest: 3min</div>
+                    </div>
+
+                    <div class="exercise-block">
+                        <div class="exercise-header">
+                            <span class="exercise-name">B. Weighted Pull-Ups</span>
+                            <span class="exercise-sets">5 x 3</span>
+                        </div>
+                        <div class="exercise-details">Heavy. Full ROM. Build pulling strength.</div>
+                        <div class="exercise-tempo">Rest: 2-3min</div>
+                    </div>
+
+                    <div class="exercise-block">
+                        <div class="exercise-header">
+                            <span class="exercise-name">C. Explosive Push-Ups</span>
+                            <span class="exercise-sets">4 x 6</span>
+                        </div>
+                        <div class="exercise-details">
+                            Clapping push-ups or hands-off-ground variants.<br>
+                            Maximum velocity on the push.
+                        </div>
+                        <div class="exercise-tempo">Rest: 90s</div>
+                    </div>
+
+                    <div class="exercise-block">
+                        <div class="exercise-header">
+                            <span class="exercise-name">D. KB Swings</span>
+                            <span class="exercise-sets">4 x 15</span>
+                        </div>
+                        <div class="exercise-details">Hip hinge power. Explosiveness from posterior chain.</div>
+                        <div class="exercise-tempo">Rest: 90s</div>
+                    </div>
+
+                    <button class="log-button" onclick="logWorkout('Friday Upper')">✓ Complete Workout</button>
+                </div>
+
+                <div class="workout-card">
+                    <div class="day-badge">Sunday (Optional)</div>
+                    <h3>🏃 Active Recovery + Mobility</h3>
+                    
+                    <div class="exercise-block">
+                        <div class="exercise-header">
+                            <span class="exercise-name">Low-Intensity Movement</span>
+                            <span class="exercise-sets">30-45min</span>
+                        </div>
+                        <div class="exercise-details">
+                            • Easy bike ride<br>
+                            • Light jog<br>
+                            • Swimming<br>
+                            • Sport-specific skills work (passing, kicking)
+                        </div>
+                    </div>
+
+                    <div class="exercise-block">
+                        <div class="exercise-header">
+                            <span class="exercise-name">Full Mobility Protocol</span>
+                            <span class="exercise-sets">20-30min</span>
+                        </div>
+                        <div class="exercise-details">
+                            Go through all three mobility protocols in the Mobility tab.<br>
+                            This is mandatory for longevity and performance.
+                        </div>
+                    </div>
+
+                    <button class="log-button" onclick="logWorkout('Sunday Recovery')">✓ Complete Workout</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MOBILITY TAB -->
+        <div class="tab-content" id="mobilityContent">
+            <div class="section-title">🧘 Mobility & Prehab Protocols</div>
+            
+            <div class="mobility-card">
+                <h4>🦶 Ankle Mobility Protocol (Kelly Starrett Method)</h4>
+                <p style="opacity: 0.8; margin-bottom: 15px;">
+                    Do this 3-5x per week. Essential for cutting, acceleration, and injury prevention.
+                </p>
+
+                <div class="mobility-step">
+                    <strong>1. Lacrosse Ball Release (3-5min per foot)</strong><br>
+                    • Stand with lacrosse ball under foot<br>
+                    • Apply bodyweight pressure<br>
+                    • Roll along arch, ball of foot, heel<br>
+                    • Focus on tender spots for 20-30 seconds<br>
+                    • Work through entire plantar surface
+                </div>
+
+                <div class="mobility-step">
+                    <strong>2. Ankle Dorsiflexion Mobilization (2min per side)</strong><br>
+                    • Half-kneeling position, front foot flat<br>
+                    • Drive knee forward over toes<br>
+                    • Keep heel planted<br>
+                    • Should feel stretch in calf/ankle<br>
+                    • Oscillate slowly: 30 reps
+                </div>
+
+                <div class="mobility-step">
+                    <strong>3. Voodoo Floss Band Compression (2min per ankle)</strong><br>
+                    • Wrap ankle firmly with floss band<br>
+                    • 50% overlap, moderate tension<br>
+                    • Perform ankle circles: 10 each direction<br>
+                    • Dorsiflexion reps: 15-20<br>
+                    • Walk around for 30 seconds<br>
+                    • Remove band (skin should be pink, not purple)
+                </div>
+
+                <div class="mobility-step">
+                    <strong>4. Calf Smash (2min per leg)</strong><br>
+                    • Seated, calf on foam roller or barbell<br>
+                    • Cross opposite leg on top for pressure<br>
+                    • Roll slowly from achilles to back of knee<br>
+                    • Pause on tender spots<br>
+                    • Rotate foot internal/external while rolling
+                </div>
+
+                <div class="mobility-step">
+                    <strong>5. Active Ankle Circles (1min)</strong><br>
+                    • Standing or seated, one foot off ground<br>
+                    • Draw full circles with big toe<br>
+                    • 15 clockwise, 15 counter-clockwise<br>
+                    • Full range of motion<br>
+                    • Repeat other foot
+                </div>
+
+                <div class="tips-box">
+                    <h4>📹 Video Resources</h4>
+                    <ul>
+                        <li>Kelly Starrett: "Ankle Mobility for Athletes"</li>
+                        <li>MobilityWOD: Voodoo Floss Protocol</li>
+                        <li>Search YouTube: "Kelly Starrett ankle" for demos</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mobility-card">
+                <h4>🔄 Low Back Rehab/Prehab Protocol</h4>
+                <p style="opacity: 0.8; margin-bottom: 15px;">
+                    Daily practice recommended. Game-changer for low back health.
+                </p>
+
+                <div class="mobility-step">
+                    <strong>1. Cat-Cow Breathing (2min)</strong><br>
+                    • Hands and knees position<br>
+                    • Inhale: arch back, look up (cow)<br>
+                    • Exhale: round spine, chin to chest (cat)<br>
+                    • Slow, controlled: 15 reps<br>
+                    • Focus on breath and spinal articulation
+                </div>
+
+                <div class="mobility-step">
+                    <strong>2. Dead Bug (3 sets x 10 reps)</strong><br>
+                    • Lie on back, knees bent 90°, arms straight up<br>
+                    • Lower opposite arm and leg simultaneously<br>
+                    • Keep low back FLAT to ground<br>
+                    • Return to start, switch sides<br>
+                    • Exhale on extension, inhale on return
+                </div>
+
+                <div class="mobility-step">
+                    <strong>3. Bird Dog (3 sets x 8 each side)</strong><br>
+                    • Hands and knees, neutral spine<br>
+                    • Extend opposite arm and leg<br>
+                    • Hold 3 seconds, keep hips level<br>
+                    • No rotation or sagging<br>
+                    • Return, switch sides
+                </div>
+
+                <div class="mobility-step">
+                    <strong>4. Glute Bridge (3 sets x 15)</strong><br>
+                    • Lie on back, feet flat, knees bent<br>
+                    • Drive through heels, lift hips<br>
+                    • Squeeze glutes at top for 2 seconds<br>
+                    • Lower with control<br>
+                    • Build glute strength to protect back
+                </div>
+
+                <div class="mobility-step">
+                    <strong>5. McGill Curl-Up (3 sets x 10)</strong><br>
+                    • Lie on back, one knee bent, one straight<br>
+                    • Hands under low back for support<br>
+                    • Lift head/shoulders 2-3 inches<br>
+                    • Hold 10 seconds, lower<br>
+                    • Switch leg position midway through set
+                </div>
+
+                <div class="mobility-step">
+                    <strong>6. Child's Pose Stretch (2min)</strong><br>
+                    • Knees wide, sit back on heels<br>
+                    • Arms extended forward<br>
+                    • Breathe into lower back<br>
+                    • Relax completely<br>
+                    • Feel stretch through entire spine
+                </div>
+
+                <div class="tips-box">
+                    <h4>🚨 Red Flags - Stop and See a Doctor If:</h4>
+                    <ul>
+                        <li>Sharp shooting pain down leg</li>
+                        <li>Numbness or tingling in legs/feet</li>
+                        <li>Loss of bowel/bladder control</li>
+                        <li>Pain that worsens with rest</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mobility-card">
+                <h4>💪 Neck/Shoulder Prehab Protocol</h4>
+                <p style="opacity: 0.8; margin-bottom: 15px;">
+                    Essential for rugby. Prevents common contact injuries. Do 3-4x per week.
+                </p>
+
+                <div class="mobility-step">
+                    <strong>1. Neck Isometrics (3 sets)</strong><br>
+                    • Place hand on forehead, resist forward motion: 10s hold<br>
+                    • Hand on back of head, resist backward: 10s hold<br>
+                    • Hand on side of head, resist lateral: 10s each side<br>
+                    • NO movement, just tension<br>
+                    • Builds neck stability for contact
+                </div>
+
+                <div class="mobility-step">
+                    <strong>2. Band Pull-Aparts (3 sets x 20)</strong><br>
+                    • Hold resistance band at chest height<br>
+                    • Arms straight, pull band apart<br>
+                    • Squeeze shoulder blades together<br>
+                    • Control the return<br>
+                    • Strengthens upper back and rear delts
+                </div>
+
+                <div class="mobility-step">
+                    <strong>3. Face Pulls (3 sets x 15)</strong><br>
+                    • Cable or band at face height<br>
+                    • Pull to face, elbows high<br>
+                    • External rotation at end<br>
+                    • Squeeze rear delts and traps<br>
+                    • Critical for shoulder health
+                </div>
+
+                <div class="mobility-step">
+                    <strong>4. YTW Raises (3 sets x 10 each)</strong><br>
+                    • Lie face down on bench or stability ball<br>
+                    • Light DBs or no weight<br>
+                    • <strong>Y:</strong> Arms overhead in Y shape<br>
+                    • <strong>T:</strong> Arms out to sides<br>
+                    • <strong>W:</strong> Elbows bent, pull back<br>
+                    • Slow and controlled
+                </div>
+
+                <div class="mobility-step">
+                    <strong>5. Trap-3 Raises (3 sets x 12)</strong><br>
+                    • Lie face down, arms at 45° angle<br>
+                    • Thumbs pointing up<br>
+                    • Raise arms toward ceiling<br>
+                    • Targets lower traps<br>
+                    • Prevents shoulder impingement
+                </div>
+
+                <div class="mobility-step">
+                    <strong>6. Thread the Needle Stretch (2min)</strong><br>
+                    • Hands and knees position<br>
+                    • Thread one arm under body<br>
+                    • Shoulder and ear rest on ground<br>
+                    • Hold 30 seconds each side<br>
+                    • Repeat 2x per side
+                </div>
+
+                <div class="tips-box">
+                    <h4>⚡ Quick Pre-Practice Activation</h4>
+                    <ul>
+                        <li>Neck isometrics: 30 seconds</li>
+                        <li>Band pull-aparts: 15 reps</li>
+                        <li>Arm circles: 10 each direction</li>
+                        <li>Total time: 3 minutes before contact</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="workout-card">
+                <h3>📅 Weekly Mobility Schedule</h3>
+                <div class="exercise-block">
+                    <strong>Daily (5-10min):</strong><br>
+                    Pick one protocol and run through it completely
+                </div>
+                <div class="exercise-block">
+                    <strong>Pre-Practice (3-5min):</strong><br>
+                    Neck/shoulder activation before any contact work
+                </div>
+                <div class="exercise-block">
+                    <strong>Post-Training (10-15min):</strong><br>
+                    Ankle + Low back work after heavy lower body days
+                </div>
+                <div class="exercise-block">
+                    <strong>Sunday (30min):</strong><br>
+                    Full mobility session - all three protocols
+                </div>
+            </div>
+        </div>
+
+        <!-- PROGRESS TAB -->
+        <div class="tab-content" id="progressContent">
+            <div class="section-title">📊 Your Progress</div>
+
+            <div class="week-indicator">
+                <div class="week-dot active">1</div>
+                <div class="week-dot">2</div>
+                <div class="week-dot">3</div>
+                <div class="week-dot">4</div>
+                <div class="week-dot">5</div>
+                <div class="week-dot">6</div>
+                <div class="week-dot">7</div>
+            </div>
+
+            <div class="progress-tracker">
+                <div class="progress-stat">
+                    <span>Workouts Completed</span>
+                    <span class="progress-value" id="totalWorkouts">0</span>
+                </div>
+                <div class="progress-stat">
+                    <span>Current Streak</span>
+                    <span class="progress-value" id="currentStreak">0 days</span>
+                </div>
+                <div class="progress-stat">
+                    <span>Completion Rate</span>
+                    <span class="progress-value" id="completionRate">0%</span>
+                </div>
+            </div>
+
+            <div class="section-title">Recent Activity</div>
+            <div id="recentActivity">
+                <div style="text-align: center; padding: 40px; opacity: 0.5;">
+                    No workouts logged yet.<br>Complete your first session!
+                </div>
+            </div>
+
+            <div class="workout-card">
+                <h3>🎯 Season Goal: Jan 31 Match</h3>
+                <p style="opacity: 0.8; margin-bottom: 15px;">Track your consistency to peak at the right time.</p>
+                
+                <div class="exercise-block">
+                    <strong>Target:</strong> 18-21 quality sessions before first match<br>
+                    <strong>Status:</strong> <span id="sessionsCompleted">0</span> / 21 sessions<br>
+                    <strong>On Track:</strong> <span id="onTrackStatus">Get started!</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- GUIDE TAB -->
+        <div class="tab-content" id="guideContent">
+            <div class="section-title">📖 Program Guide</div>
+
+            <div class="workout-card">
+                <h3>🎯 Program Philosophy</h3>
+                <p style="line-height: 1.6; opacity: 0.9;">
+                    This is a 7-week bridge program designed to get you strong, powerful, and injury-free heading into the season. 
+                    It's built around the reality that you're on holiday break but still need to show up ready to compete on January 31.
+                </p>
+            </div>
+
+            <div class="workout-card">
+                <h3>💪 Mass Builder Track</h3>
+                <div class="exercise-block">
+                    <strong>Best For:</strong> Athletes building foundational strength and size<br>
+                    <strong>Focus:</strong> Hypertrophy + strength + basic conditioning<br>
+                    <strong>Frequency:</strong> 3 mandatory days (Mon/Wed/Fri) + 1 optional (Sun)
+                </div>
+                <div class="tips-box">
+                    <h4>Key Principles:</h4>
+                    <ul>
+                        <li>Progressive overload - add weight weekly</li>
+                        <li>Control the tempo on all lifts</li>
+                        <li>Full range of motion matters</li>
+                        <li>Rest periods are there for a reason</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="workout-card">
+                <h3>⚡ Strength + Power Track</h3>
+                <div class="exercise-block">
+                    <strong>Best For:</strong> Experienced lifters with 1+ years training<br>
+                    <strong>Focus:</strong> Max strength + explosive power (Barry Ross inspired)<br>
+                    <strong>Frequency:</strong> 3 days + active recovery
+                </div>
+                <div class="tips-box">
+                    <h4>Barry Ross Method Core Concepts:</h4>
+                    <ul>
+                        <li>Deadlift is THE strength builder</li>
+                        <li>Low volume, high intensity</li>
+                        <li>Quality over quantity always</li>
+                        <li>Power work follows strength work</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="workout-card">
+                <h3>🧘 Mobility: Non-Negotiable</h3>
+                <p style="opacity: 0.9; margin-bottom: 15px;">
+                    These protocols aren't optional extras - they're injury prevention and performance enhancement rolled into one.
+                </p>
+                <div class="exercise-block">
+                    <strong>Ankle Mobility:</strong> Direct correlation to cutting speed and injury prevention<br>
+                    <strong>Low Back:</strong> 80% of athletes have back issues at some point - prevention is key<br>
+                    <strong>Neck/Shoulder:</strong> Rugby-specific prehab for contact situations
+                </div>
+            </div>
+
+            <div class="workout-card">
+                <h3>📅 Weekly Structure</h3>
+                <div class="exercise-block" style="border-left-color: #ff0000;">
+                    <strong>Monday:</strong> Upper body focus (both tracks)<br>
+                    Heavy pressing and pulling
+                </div>
+                <div class="exercise-block" style="border-left-color: #ff0000;">
+                    <strong>Wednesday:</strong> Lower body (Mass) or Power (Strength track)<br>
+                    Legs + explosive work
+                </div>
+                <div class="exercise-block" style="border-left-color: #ff0000;">
+                    <strong>Friday:</strong> Full body (Mass) or Upper power (Strength track)<br>
+                    Complete the training week
+                </div>
+                <div class="exercise-block" style="border-left-color: #ff0000;">
+                    <strong>Sunday:</strong> Optional conditioning + mobility<br>
+                    Active recovery and movement quality
+                </div>
+            </div>
+
+            <div class="workout-card">
+                <h3>⚠️ Critical Rules</h3>
+                <div class="tips-box">
+                    <ul>
+                        <li><strong>Never skip warm-up:</strong> 10min minimum dynamic prep</li>
+                        <li><strong>Form over weight:</strong> Always. No exceptions.</li>
+                        <li><strong>If it hurts, stop:</strong> Sore is okay. Pain is not.</li>
+                        <li><strong>Sleep 8+ hours:</strong> You don't grow in the gym, you grow in bed</li>
+                        <li><strong>Eat enough:</strong> Can't build on a deficit. Fuel the machine.</li>
+                        <li><strong>Mobility 3x minimum:</strong> Pick one protocol daily</li>
+                        <li><strong>Track your work:</strong> Write down weights and reps</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="workout-card">
+                <h3>🍗 Nutrition Basics</h3>
+                <div class="exercise-block">
+                    <strong>Protein:</strong> 1g per lb bodyweight minimum (e.g., 180lb = 180g protein)<br>
+                    <strong>Carbs:</strong> Don't fear them. They fuel performance.<br>
+                    <strong>Timing:</strong> Protein + carbs within 1 hour post-training<br>
+                    <strong>Hydration:</strong> Half your bodyweight in oz of water (180lb = 90oz)
+                </div>
+            </div>
+
+            <div class="workout-card">
+                <h3>🚀 Peaking for Jan 31</h3>
+                <p style="opacity: 0.9; margin-bottom: 15px;">
+                    The program is designed to build through Week 5, maintain in Week 6, and taper in Week 7 so you're fresh and powerful for the match.
+                </p>
+                <div class="exercise-block">
+                    <strong>Weeks 1-2:</strong> Build the foundation<br>
+                    <strong>Weeks 3-5:</strong> Progressive overload, push the weights<br>
+                    <strong>Week 6:</strong> Maintain intensity, slight volume reduction<br>
+                    <strong>Week 7:</strong> Taper volume, keep intensity moderate, focus on mobility
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <button class="nav-btn active" data-section="workouts">
+            <div class="nav-icon">💪</div>
+            <div>Train</div>
+        </button>
+        <button class="nav-btn" data-section="mobility">
+            <div class="nav-icon">🧘</div>
+            <div>Mobility</div>
+        </button>
+        <button class="nav-btn" data-section="progress">
+            <div class="nav-icon">📊</div>
+            <div>Progress</div>
+        </button>
+        <button class="nav-btn" data-section="guide">
+            <div class="nav-icon">📖</div>
+            <div>Guide</div>
+        </button>
+    </div>
+
+    <script>
+        // App state
+        let appState = {
+            currentProgram: 'mass',
+            workouts: JSON.parse(localStorage.getItem('lths_workouts') || '[]'),
+            startDate: new Date('2025-12-12')
+        };
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            updateCountdown();
+            updateProgress();
+            setupEventListeners();
+            
+            // Update countdown every hour
+            setInterval(updateCountdown, 3600000);
+        });
+
+        function setupEventListeners() {
+            // Program selector
+            document.querySelectorAll('.program-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.program-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    appState.currentProgram = btn.dataset.program;
+                    toggleProgram(btn.dataset.program);
+                });
+            });
+
+            // Tab navigation
+            document.querySelectorAll('.main-tab').forEach(tab => {
+                tab.addEventListener('click', () => switchTab(tab.dataset.tab));
+            });
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.addEventListener('click', () => switchTab(btn.dataset.section));
+            });
+        }
+
+        function toggleProgram(program) {
+            if (program === 'mass') {
+                document.getElementById('massProgram').style.display = 'block';
+                document.getElementById('strengthProgram').style.display = 'none';
+            } else {
+                document.getElementById('massProgram').style.display = 'none';
+                document.getElementById('strengthProgram').style.display = 'block';
+            }
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.main-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            
+            document.querySelector(`[data-tab="${tabName}"]`)?.classList.add('active');
+            document.getElementById(`${tabName}Content`)?.classList.add('active');
+            document.querySelector(`.nav-btn[data-section="${tabName}"]`)?.classList.add('active');
+        }
+
+        function updateCountdown() {
+            const matchDate = new Date('2026-01-31');
+            const today = new Date();
+            const diff = matchDate - today;
+            
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const weeks = Math.floor(days / 7);
+            const sessions = Math.max(0, 21 - appState.workouts.length);
+            
+            document.getElementById('daysLeft').textContent = days;
+            document.getElementById('weeksLeft').textContent = weeks;
+            document.getElementById('sessionsLeft').textContent = sessions;
+        }
+
+        function logWorkout(workoutName) {
+            const workout = {
+                name: workoutName,
+                program: appState.currentProgram,
+                date: new Date().toISOString(),
+                week: getCurrentWeek()
+            };
+            
+            appState.workouts.push(workout);
+            localStorage.setItem('lths_workouts', JSON.stringify(appState.workouts));
+            
+            updateProgress();
+            updateCountdown();
+            
+            // Show success
+            alert(`✅ ${workoutName} logged! Great work!`);
+            
+            // Switch to progress tab
+            switchTab('progress');
+        }
+
+        function getCurrentWeek() {
+            const today = new Date();
+            const start = appState.startDate;
+            const diff = today - start;
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            return Math.min(7, Math.max(1, Math.floor(days / 7) + 1));
+        }
+
+        function updateProgress() {
+            const currentWeek = getCurrentWeek();
+            
+            // Update week indicators
+            document.querySelectorAll('.week-dot').forEach((dot, index) => {
+                dot.classList.remove('active', 'completed');
+                if (index + 1 === currentWeek) {
+                    dot.classList.add('active');
+                } else if (index + 1 < currentWeek) {
+                    dot.classList.add('completed');
+                }
+            });
+
+            // Update stats
+            document.getElementById('totalWorkouts').textContent = appState.workouts.length;
+            
+            const streak = calculateStreak();
+            document.getElementById('currentStreak').textContent = streak + ' days';
+            
+            const targetSessions = 21;
+            const completionRate = Math.round((appState.workouts.length / targetSessions) * 100);
+            document.getElementById('completionRate').textContent = completionRate + '%';
+            
+            // Update session counter
+            document.getElementById('sessionsCompleted').textContent = appState.workouts.length;
+            
+            const onTrack = appState.workouts.length >= (currentWeek * 3);
+            document.getElementById('onTrackStatus').textContent = onTrack ? '✅ On track!' : '⚠️ Need to catch up';
+            
+            // Update recent activity
+            updateRecentActivity();
+        }
+
+        function calculateStreak() {
+            if (appState.workouts.length === 0) return 0;
+            
+            const sorted = appState.workouts.slice().sort((a, b) => new Date(b.date) - new Date(a.date));
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            
+            let streak = 0;
+            let checkDate = new Date(today);
+            
+            for (let workout of sorted) {
+                const workoutDate = new Date(workout.date);
+                workoutDate.setHours(0, 0, 0, 0);
+                
+                if (workoutDate.getTime() === checkDate.getTime()) {
+                    streak++;
+                    checkDate.setDate(checkDate.getDate() - 1);
+                } else if (workoutDate < checkDate) {
+                    break;
+                }
+            }
+            
+            return streak;
+        }
+
+        function updateRecentActivity() {
+            const container = document.getElementById('recentActivity');
+            const recent = appState.workouts.slice().reverse().slice(0, 10);
+            
+            if (recent.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 40px; opacity: 0.5;">
+                        No workouts logged yet.<br>Complete your first session!
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = recent.map(w => `
+                <div class="exercise-block" style="border-left-color: #ff0000;">
+                    <strong>${w.name}</strong> - Week ${w.week}<br>
+                    <span style="font-size: 0.85em; opacity: 0.7;">
+                        ${new Date(w.date).toLocaleDateString()} at ${new Date(w.date).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}
+                    </span>
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+</html>
